@@ -3,12 +3,13 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=26.7.0 <27"
   },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro check && astro build && vite build --config vite.sites.config.ts",
+    "check": "astro sync && tsc --noEmit",
+    "build": "npm run check && astro build && vite build --config vite.sites.config.ts",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -16,9 +17,8 @@
     "astro": "^7.2.4"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
     "@openai/sites-vite-plugin": "^0.2.0",
-    "typescript": "^6.0.3",
+    "typescript": "7.0.2",
     "vite": "^8.2.2"
   }
 }
