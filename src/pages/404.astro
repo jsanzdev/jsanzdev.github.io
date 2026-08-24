@@ -1,8 +1,20 @@
 ---
-import Hero from '../components/Hero.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Not Found" description="404 Error — this page was not found">
-	<Hero title="Page Not Found" tagline="Not found" />
+<BaseLayout title="Page not found — Jesus Sanz" description="This page could not be found.">
+  <main class="wrapper not-found">
+    <p class="eyebrow">Error · 404</p>
+    <h1>Nothing here.<br /><em>That’s okay.</em></h1>
+    <p>The page may have moved, or perhaps it was only ever an idea.</p>
+    <a href="/">Back home →</a>
+  </main>
 </BaseLayout>
+
+<style>
+  .not-found { min-height: 72svh; display: flex; flex-direction: column; justify-content: center; padding-block: 6rem; }
+  h1 { margin-top: 1.5rem; font-size: var(--text-5xl); }
+  h1 em { font-family: Georgia, serif; font-weight: 400; }
+  p:not(.eyebrow) { max-width: 32rem; margin-top: 2rem; color: var(--muted); font-size: var(--text-lg); }
+  a { align-self: flex-start; margin-top: 2rem; padding-bottom: 0.2rem; border-bottom: 1px solid var(--ink); font-family: var(--font-mono); font-size: 0.78rem; text-decoration: none; }
+</style>

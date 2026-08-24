@@ -1,129 +1,105 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-import ContactCTA from "../components/ContactCTA.astro";
-import Hero from "../components/Hero.astro";
-import Icon from "../components/Icon.astro";
 ---
 
-<BaseLayout
-  title="About | Jesus Sanz"
-  description="About page from Jesus Sanz. Learn more about my background, education, and skills."
->
-  <div class="stack gap-20">
-    <main class="wrapper about">
-      <Hero
-        title="About"
-        tagline="Thanks for stopping by. Read below to learn more about myself and my background."
-      >
-        <!-- <img width="1553" height="873" src="/assets/at-work.jpg" alt="" /> -->
-      </Hero>
+<BaseLayout title="About Jesus Sanz — Software engineer & independent maker" description="Meet Jesus Sanz, a lead software engineer in Spain with experience across web, native Apple development, systems, and DevOps.">
+  <main>
+    <header class="about-hero wrapper">
+      <div class="hero-copy">
+        <p class="eyebrow">About · The short version</p>
+        <h1>I like building the <em>whole thing.</em></h1>
+        <p class="lede">From the first sketch to the release notes, I’m happiest turning a useful idea into software that feels inevitable.</p>
+      </div>
+      <figure>
+        <img src="https://github.com/jsanzdev.png?size=720" alt="Jesus Sanz" width="720" height="720" />
+        <figcaption class="eyebrow">Jesus Sanz · Spain</figcaption>
+      </figure>
+    </header>
 
-      <section>
-        <h2 class="section-title">Background</h2>
-        <div class="content">
-          <p>
-            I'm a passionate software engineer with a strong foundation in
-            coding and technology. This foundation fuels my work as a Lead
-            Engineer, where I leverage expertise in TypeScript, Swift, SwiftUI,
-            Bash, PowerShell, C++ (and more!) to tackle complex challenges and
-            build innovative solutions.
-          </p>
-          <p>
-            But my journey in software development wasn't linear. In 2019, I
-            graduated from SAE Institute in London with a degree in Games
-            Programming. Afterward, I took a unique path, wearing three hats
-            simultaneously: System Administrator, DevOps Engineer, and Developer
-            at an IT Support Company. This experience broadened my skillset and
-            solidified my passion for building applications that make a
-            difference in people's daily lives.
-          </p>
-          <p>
-            This passion propelled me to join a Swift Developer Program that
-            concluded in January 2023. I'm currently studying a Masters in
-            Frontend technologies such as React, Angular, Vue..., expanding my
-            knowledge to create even more impactful applications.
-          </p>
-        </div>
-      </section>
-      <section>
-        <h2 class="section-title">Education</h2>
-        <div class="content">
-          <p>Master FrontEnd Online (Online, LemonCode, 2024-Current)</p>
-          <p>Swift Developer Program (Madrid, Apple Coding Academy, 2023)</p>
-          <p>BSC Games Programming (London, SAE Institute, 2019)</p>
-        </div>
-      </section>
-      <section>
-        <h2 class="section-title">Skills</h2>
-        <div class="content">
-          <p><Icon icon="typescript" size="1.33em" />TypeScript</p>
-          <p><Icon icon="javascript" size="1.33em" />JavaScript</p>
-          <p><Icon icon="react" size="1.33em" />React</p>
-          <p><Icon icon="terminal-window" size="1.33em" />Bash & Powershell</p>
-          <p><Icon icon="apple-logo" size="1.33em" />Swift & SwiftUI</p>
-        </div>
-      </section>
-    </main>
+    <section class="story wrapper">
+      <p class="eyebrow">Background · 01</p>
+      <div class="story-copy">
+        <p class="big">I’m a lead software engineer with an unusually broad path through software: games programming, systems administration, DevOps, frontend engineering, and native Apple development.</p>
+        <p>That range shaped how I think. I care about the interface, but also what happens underneath it. I care about fast iteration, but not at the expense of maintainability. And I’m drawn to products that give people more control—not another account to manage.</p>
+        <p>Outside my day job, I build and ship independent apps through Quackbyte. QuackNotes, Clink Clink, and Punchboard all started the same way: a real problem, a small opinion, and the conviction that a calmer tool could exist.</p>
+      </div>
+    </section>
 
-    <ContactCTA />
-  </div>
+    <section class="timeline">
+      <div class="wrapper">
+        <div class="timeline-heading">
+          <p class="eyebrow">The route here · 02</p>
+          <h2>Learning by making.</h2>
+        </div>
+        <ol>
+          <li><span>2019</span><div><h3>Games Programming</h3><p>BSc at SAE Institute in London—a foundation in real-time systems, C++, and solving hard problems.</p></div></li>
+          <li><span>2023</span><div><h3>Native Apple development</h3><p>Completed a Swift developer program in Madrid, deepening my work with Swift and SwiftUI.</p></div></li>
+          <li><span>2024</span><div><h3>Modern frontend engineering</h3><p>Expanded into React, Angular, Vue, and product-focused web development through Lemoncode.</p></div></li>
+          <li><span>Now</span><div><h3>Leading & shipping</h3><p>Leading software work professionally while designing and releasing independent products.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="toolkit wrapper">
+      <div>
+        <p class="eyebrow">Toolkit · 03</p>
+        <h2>Across the stack.</h2>
+      </div>
+      <ul>
+        <li><span>01</span>TypeScript & JavaScript</li>
+        <li><span>02</span>React & modern web</li>
+        <li><span>03</span>Swift & SwiftUI</li>
+        <li><span>04</span>Node.js & desktop apps</li>
+        <li><span>05</span>Bash, PowerShell & DevOps</li>
+        <li><span>06</span>Product design & systems thinking</li>
+      </ul>
+    </section>
+
+    <section class="about-cta">
+      <div class="wrapper">
+        <p class="eyebrow">Want to compare notes?</p>
+        <h2>Say hello.</h2>
+        <a href="mailto:jesus@jsanz.dev">jesus@jsanz.dev ↗</a>
+      </div>
+    </section>
+  </main>
 </BaseLayout>
 
 <style>
-  .about {
-    display: flex;
-    flex-direction: column;
-    gap: 3.5rem;
-  }
-
-  img {
-    margin-top: 1.5rem;
-    border-radius: 1.5rem;
-    box-shadow: var(--shadow-md);
-  }
-
-  section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    color: var(--gray-200);
-  }
-
-  .section-title {
-    grid-column-start: 1;
-    font-size: var(--text-xl);
-    color: var(--gray-0);
-  }
-
-  .content {
-    grid-column: 2 / 4;
-  }
-
-  .content :global(a) {
-    text-decoration: 1px solid underline transparent;
-    text-underline-offset: 0.25em;
-    transition: text-decoration-color var(--theme-transition);
-  }
-
-  .content :global(a:hover),
-  .content :global(a:focus) {
-    text-decoration-color: currentColor;
-  }
-
-  @media (min-width: 50em) {
-    .about {
-      display: grid;
-      grid-template-columns: 1fr 60% 1fr;
-    }
-
-    .about > :global(:first-child) {
-      grid-column-start: 2;
-    }
-
-    section {
-      display: contents;
-      font-size: var(--text-lg);
-    }
+  .about-hero { min-height: 76svh; display: grid; align-items: center; gap: 4rem; padding-block: 5rem 8rem; }
+  h1 { max-width: 9ch; margin-top: 1.5rem; font-size: var(--text-5xl); }
+  h1 em { font-family: Georgia, serif; font-weight: 400; }
+  .lede { max-width: 34rem; margin-top: 2rem; color: var(--muted); font-size: var(--text-lg); }
+  figure { position: relative; width: min(78vw, 27rem); justify-self: center; }
+  figure img { width: 100%; aspect-ratio: 1; border: 1px solid var(--ink); border-radius: 50%; background: var(--paper-deep); object-fit: cover; filter: grayscale(0.25); }
+  figcaption { position: absolute; right: -1rem; bottom: 1.5rem; padding: 0.7rem 0.8rem; border: 1px solid var(--ink); background: var(--acid); transform: rotate(-3deg); }
+  .story { display: grid; gap: 2rem; padding-block: 8rem; border-top: 1px solid var(--ink); }
+  .story-copy { max-width: 48rem; }
+  .story-copy p + p { margin-top: 1.5rem; }
+  .story-copy .big { color: var(--ink); font-family: var(--font-brand); font-size: clamp(1.8rem, 4vw, 3.35rem); letter-spacing: -0.035em; line-height: 1.1; }
+  .story-copy p:not(.big) { max-width: 42rem; color: var(--muted); font-size: var(--text-md); }
+  .timeline { padding-block: 8rem; background: var(--ink); color: var(--white); }
+  .timeline h2, .timeline h3 { color: var(--white); }
+  .timeline-heading { display: grid; gap: 1.5rem; }
+  .timeline-heading h2 { font-size: var(--text-4xl); }
+  .timeline ol { margin-top: 4rem; padding: 0; list-style: none; border-top: 1px solid rgba(255,255,255,0.28); }
+  .timeline li { display: grid; grid-template-columns: 4rem 1fr; gap: 1.5rem; padding-block: 1.8rem; border-bottom: 1px solid rgba(255,255,255,0.28); }
+  .timeline li > span { color: var(--acid); font-family: var(--font-mono); font-size: 0.72rem; }
+  .timeline h3 { font-size: var(--text-xl); letter-spacing: -0.03em; }
+  .timeline li p { max-width: 38rem; margin-top: 0.55rem; color: #b8bbb2; }
+  .toolkit { display: grid; gap: 3rem; padding-block: 9rem; }
+  .toolkit h2 { margin-top: 1.2rem; font-size: var(--text-4xl); }
+  .toolkit ul { padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+  .toolkit li { display: flex; gap: 1rem; padding-block: 1.25rem; border-bottom: 1px solid var(--ink); font-family: var(--font-brand); font-size: var(--text-lg); }
+  .toolkit li span { width: 2.5rem; flex: 0 0 auto; color: var(--muted); font-family: var(--font-mono); font-size: 0.68rem; }
+  .about-cta { padding-block: 8rem; background: var(--acid); text-align: center; }
+  .about-cta h2 { margin-top: 1rem; font-size: var(--text-4xl); }
+  .about-cta a { display: inline-block; margin-top: 2rem; font-family: var(--font-mono); font-size: 0.8rem; text-underline-offset: 0.35em; }
+  @media (min-width: 52rem) {
+    .about-hero { grid-template-columns: 1.3fr 0.7fr; }
+    figure { width: min(29vw, 27rem); }
+    .story, .toolkit { grid-template-columns: 0.55fr 1.45fr; }
+    .timeline-heading { grid-template-columns: 0.55fr 1.45fr; }
+    .timeline ol { margin-left: 27.5%; }
   }
 </style>

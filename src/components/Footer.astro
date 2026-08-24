@@ -1,76 +1,31 @@
 ---
-import Icon from "./Icon.astro";
 const currentYear = new Date().getFullYear();
 ---
 
 <footer>
-  <div class="group">
-    <p>
-      Designed & Developed in Madrid with <a href="https://astro.build/"
-        >Astro</a
-      >
-      <Icon icon="rocket-launch" size="1.2em" />
-    </p>
-    <p>&copy; {currentYear} Jesus Sanz</p>
+  <div class="wrapper footer-inner">
+    <div>
+      <a class="footer-brand" href="/">Jesus Sanz</a>
+      <p>Building software that earns its place.</p>
+    </div>
+    <nav aria-label="Social links">
+      <a href="https://github.com/jsanzdev" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/jesussanzperez/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <a href="https://bsky.app/profile/jsanz.dev" target="_blank" rel="noreferrer">Bluesky ↗</a>
+    </nav>
+    <p class="copyright">© {currentYear} · Built with Astro in Spain</p>
   </div>
-  <p class="socials">
-    <a href="https://twitter.com/jsanz_dev"> Twitter</a>
-    <a href="https://github.com/jsanzdev"> GitHub</a>
-    <a href="https://www.linkedin.com/in/jesussanzperez/"> LinkedIn</a>
-  </p>
 </footer>
+
 <style>
-  footer {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-    margin-top: auto;
-    padding: 3rem 2rem 3rem;
-    text-align: center;
-    color: var(--gray-400);
-    font-size: var(--text-sm);
-  }
-
-  footer a {
-    color: var(--gray-400);
-    text-decoration: 1px solid underline transparent;
-    text-underline-offset: 0.25em;
-    transition: text-decoration-color var(--theme-transition);
-  }
-
-  footer a:hover,
-  footer a:focus {
-    text-decoration-color: currentColor;
-  }
-
-  .group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .socials {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  @media (min-width: 50em) {
-    footer {
-      flex-direction: row;
-      justify-content: space-between;
-      padding: 2.5rem 5rem;
-    }
-
-    .group {
-      flex-direction: row;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .socials {
-      justify-content: flex-end;
-    }
-  }
+  footer { margin-top: auto; padding-block: 3rem; border-top: 1px solid var(--line); }
+  .footer-inner { display: grid; gap: 2.5rem; }
+  .footer-brand { font-family: var(--font-brand); font-size: 1.15rem; font-weight: 600; text-decoration: none; }
+  footer p, footer nav { color: var(--muted); font-family: var(--font-mono); font-size: 0.68rem; }
+  footer div > p { margin-top: 0.4rem; }
+  nav { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 1.2rem; }
+  nav a { text-underline-offset: 0.25em; }
+  .copyright { align-self: end; }
+  @media (min-width: 48rem) { .footer-inner { grid-template-columns: 1fr auto; } .copyright { grid-column: 1 / -1; } }
+  @media (min-width: 68rem) { .footer-inner { grid-template-columns: 1fr auto auto; align-items: start; } .copyright { grid-column: auto; } }
 </style>
