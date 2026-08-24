@@ -8,24 +8,45 @@ const apps = [
     number: "01",
     name: "QuackNotes",
     type: "Notes · Apple platforms",
-    description: "Fast, file-based notes in plain text, Markdown, and code—with no accounts, proprietary format, or lock-in.",
+    description: "A fast, file-based notes app for people who want to own their writing. Work in plain text, Markdown, and code without accounts, proprietary formats, or lock-in.",
+    features: ["Plain-text files", "Markdown & code", "No account"],
+    image: "/assets/apps/quacknotes.webp",
+    imageAlt: "QuackNotes running on macOS with a note and source code open",
+    imageWidth: 1011,
+    imageHeight: 632,
+    siteLabel: "quacknotes.app",
     url: "https://quacknotes.app",
+    appUrl: undefined,
     color: "yellow",
   },
   {
     number: "02",
     name: "Clink Clink",
     type: "Finance · Desktop & web",
-    description: "A private expense planner for projecting balances, testing financial scenarios, and understanding loans before life happens.",
+    description: "A privacy-first expense planner that projects your balance before life happens. Test financial scenarios, understand loans, and keep every number on your device.",
+    features: ["Local data", "Scenario planning", "Desktop & web"],
+    image: "/assets/apps/clinkclink.png",
+    imageAlt: "Clink Clink showing a financial planning dashboard",
+    imageWidth: 1280,
+    imageHeight: 713,
+    siteLabel: "clinkclink.app",
     url: "https://clinkclink.app",
+    appUrl: undefined,
     color: "blue",
   },
   {
     number: "03",
     name: "Punchboard",
     type: "Time & pay · Open source",
-    description: "A local-first calendar for tracking work hours, vacation, sick days, and estimated gross and net pay.",
+    description: "A calm, local-first calendar for tracking work hours, vacation, and sick days while estimating gross and net pay—all without sending your data to a server.",
+    features: ["Local-first", "Open source", "Web & desktop"],
+    image: "/assets/apps/punchboard.png",
+    imageAlt: "Punchboard showing work hours, pay estimates, and a monthly calendar",
+    imageWidth: 1280,
+    imageHeight: 800,
+    siteLabel: "quackbyte.dev/punchboard",
     url: "https://quackbyte.dev/punchboard/",
+    appUrl: "https://quackbyte.dev/punchboard/app/",
     color: "dark",
   },
 ];
@@ -46,15 +67,25 @@ const apps = [
       </div>
       <div class="app-list">
         {apps.map((app) => (
-          <a class:list={["app-row", app.color]} href={app.url} target="_blank" rel="noreferrer">
-            <span class="eyebrow">{app.number}</span>
-            <div class="app-copy">
-              <strong>{app.name}</strong>
-              <span class="app-type">{app.type}</span>
-              <p>{app.description}</p>
+          <article class:list={["app-card", app.color]}>
+            <div class="app-content">
+              <p class="eyebrow">{app.number} · Current product</p>
+              <h3>{app.name}</h3>
+              <p class="app-type">{app.type}</p>
+              <p class="app-description">{app.description}</p>
+              <ul class="app-features" aria-label={`${app.name} highlights`}>
+                {app.features.map((feature) => <li>{feature}</li>)}
+              </ul>
+              <div class="app-links">
+                <a href={app.url} target="_blank" rel="noreferrer">Visit product <span aria-hidden="true">↗</span></a>
+                {app.appUrl && <a href={app.appUrl} target="_blank" rel="noreferrer">Open the app <span aria-hidden="true">↗</span></a>}
+              </div>
             </div>
-            <span class="app-action">Visit app <b aria-hidden="true">↗</b></span>
-          </a>
+            <a class="app-media" href={app.url} target="_blank" rel="noreferrer" aria-label={`Visit ${app.name}`}>
+              <div class:list={["window-bar", { dark: app.color === "dark" }]} aria-hidden="true"><span></span><span></span><span></span><b>{app.siteLabel}</b></div>
+              <img src={app.image} alt={app.imageAlt} width={app.imageWidth} height={app.imageHeight} loading="lazy" />
+            </a>
+          </article>
         ))}
       </div>
     </section>
@@ -85,19 +116,28 @@ const apps = [
   section + section { margin-top: 10rem; }
   .section-heading { display: grid; gap: 1rem; margin-bottom: 3rem; }
   .section-heading h2 { font-size: var(--text-4xl); }
-  .app-list { border-top: 1px solid var(--ink); }
-  .app-row { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: start; gap: 1rem; padding: 1.8rem 1rem; border-bottom: 1px solid var(--ink); text-decoration: none; transition: padding var(--theme-transition), background var(--theme-transition); }
-  .app-copy { min-width: 0; }
-  .app-copy strong { display: block; font-family: var(--font-brand); font-size: clamp(1.7rem, 4vw, 3.6rem); letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
-  .app-type { display: block; margin-top: 0.65rem; color: var(--muted); font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; }
-  .app-copy p { max-width: 46rem; margin-top: 1rem; color: var(--muted); font-size: clamp(0.95rem, 1.4vw, 1.08rem); line-height: 1.55; }
-  .app-action { grid-column: 2; justify-self: start; padding-bottom: 0.2rem; border-bottom: 1px solid currentColor; font-family: var(--font-mono); font-size: 0.72rem; white-space: nowrap; }
-  .app-action b { font-size: 1rem; }
-  .app-row:hover { padding-inline: 1.5rem; }
-  .app-row.yellow:hover { background: #ffcf3f; }
-  .app-row.blue:hover { background: #bfe5ff; }
-  .app-row.dark:hover { background: #101827; color: #e7edf5; }
-  .app-row.dark:hover .app-type, .app-row.dark:hover .app-copy p { color: #93a3ba; }
+  .app-list { display: grid; gap: clamp(3rem, 7vw, 6rem); }
+  .app-card { display: grid; gap: 2.5rem; overflow: hidden; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--ink); border-radius: 1.5rem; }
+  .app-card.yellow { background: #ffcf3f; }
+  .app-card.blue { background: #bfe5ff; }
+  .app-card.dark { border-color: #26344b; background: #101827; color: #e7edf5; }
+  .app-content { min-width: 0; align-self: center; }
+  .app-content h3 { margin-top: 1.2rem; font-size: clamp(2.6rem, 6vw, 5rem); letter-spacing: -0.055em; line-height: 0.95; white-space: nowrap; }
+  .app-type { margin-top: 1rem; color: #4b473d; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; }
+  .app-description { max-width: 37rem; margin-top: 1.4rem; color: #3e3b32; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.55; }
+  .dark .app-type, .dark .app-description { color: #a6b3c7; }
+  .app-features { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.4rem; padding: 0; list-style: none; }
+  .app-features li { padding: 0.45rem 0.65rem; border: 1px solid currentColor; border-radius: 999px; font-family: var(--font-mono); font-size: 0.62rem; }
+  .app-links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.8rem; }
+  .app-links a { padding-bottom: 0.25rem; border-bottom: 1px solid currentColor; font-family: var(--font-mono); font-size: 0.74rem; text-decoration: none; }
+  .app-media { min-width: 0; align-self: center; overflow: hidden; border: 1px solid var(--ink); border-radius: 0.85rem; background: #222; box-shadow: 12px 14px 0 rgba(21, 23, 20, 0.18); text-decoration: none; transform: rotate(1.2deg); }
+  .app-card:nth-child(even) .app-media { transform: rotate(-1.2deg); }
+  .dark .app-media { border-color: #31405a; box-shadow: 12px 14px 0 rgba(0, 0, 0, 0.24); }
+  .window-bar { display: flex; align-items: center; gap: 0.35rem; height: 2rem; padding-inline: 0.65rem; background: var(--white); color: var(--ink); font-family: var(--font-mono); font-size: 0.62rem; }
+  .window-bar.dark { border-bottom: 1px solid #28364d; background: #0d1420; color: #93a3ba; }
+  .window-bar span { width: 0.55rem; aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; }
+  .window-bar b { margin-left: auto; overflow: hidden; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+  .app-media img { display: block; width: 100%; height: auto; }
   .archive-grid { display: grid; gap: 1.5rem; }
   .archive-card { display: grid; grid-template-rows: 15rem auto; overflow: hidden; border: 1px solid var(--ink); border-radius: 1rem; background: var(--white); text-decoration: none; transition: transform var(--theme-transition), box-shadow var(--theme-transition); }
   .archive-card:hover { transform: translateY(-4px); box-shadow: 7px 7px 0 var(--ink); }
@@ -105,6 +145,13 @@ const apps = [
   .archive-card div { padding: 1.3rem; }
   .archive-card h3 { margin-top: 1rem; font-size: var(--text-xl); letter-spacing: -0.03em; }
   .archive-card p { margin-top: 0.7rem; color: var(--muted); }
-  @media (min-width: 42rem) { .app-row { grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; padding-block: 2.2rem; } .app-action { grid-column: auto; align-self: center; } }
-  @media (min-width: 52rem) { .section-heading { grid-template-columns: 0.55fr 1.45fr; } .archive-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 52rem) {
+    .section-heading { grid-template-columns: 0.55fr 1.45fr; }
+    .app-card { grid-template-columns: minmax(18rem, 0.78fr) minmax(0, 1.22fr); min-height: 35rem; gap: 3rem; padding-left: clamp(2.5rem, 5vw, 5rem); }
+    .app-card .app-media { margin-right: -12%; }
+    .app-card:nth-child(even) { grid-template-columns: minmax(0, 1.22fr) minmax(18rem, 0.78fr); padding-right: clamp(2.5rem, 5vw, 5rem); padding-left: clamp(1.5rem, 4vw, 3rem); }
+    .app-card:nth-child(even) .app-content { order: 2; }
+    .app-card:nth-child(even) .app-media { order: 1; margin-right: 0; margin-left: -12%; }
+    .archive-grid { grid-template-columns: repeat(2, 1fr); }
+  }
 </style>
