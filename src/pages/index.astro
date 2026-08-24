@@ -28,6 +28,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <div>
         <h2>Small tools.<br />Real utility.</h2>
         <p>Products designed to respect your attention, your data, and your time.</p>
+        <a class="archive-cta" href="/work/">Browse the full work archive <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -126,6 +127,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   .work-intro { display: grid; gap: 2rem; padding-block: 6rem 3rem; border-top: 1px solid var(--line); }
   .work-intro h2 { font-size: var(--text-4xl); }
   .work-intro p:not(.eyebrow) { max-width: 34rem; margin-top: 1rem; color: var(--muted); font-size: var(--text-lg); }
+  .archive-cta { display: inline-block; margin-top: 1.5rem; padding-bottom: 0.25rem; border-bottom: 1px solid currentColor; font-family: var(--font-mono); font-size: 0.78rem; text-decoration: none; }
   .project { display: grid; gap: 2.5rem; margin-block: 2rem 8rem; padding: clamp(1.4rem, 4vw, 3rem); overflow: hidden; border: 1px solid var(--ink); border-radius: 1.5rem; }
   .project-quack { background: #ffcf3f; }
   .project-clink { background: #bfe5ff; }
