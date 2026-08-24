@@ -63,7 +63,7 @@ const apps = [
   .section-heading h2 { font-size: var(--text-4xl); }
   .app-list { border-top: 1px solid var(--ink); }
   .app-row { display: grid; grid-template-columns: 2.5rem 1fr auto; align-items: center; gap: 1rem; padding: 1.4rem 1rem; border-bottom: 1px solid var(--ink); text-decoration: none; transition: padding var(--theme-transition), background var(--theme-transition); }
-  .app-row strong { font-family: var(--font-brand); font-size: clamp(1.7rem, 4vw, 3.6rem); letter-spacing: -0.04em; }
+  .app-row strong { min-width: 0; font-family: var(--font-brand); font-size: clamp(1.7rem, 4vw, 3.6rem); letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
   .app-row > span:nth-child(3) { display: none; color: var(--muted); font-family: var(--font-mono); font-size: 0.68rem; }
   .app-row > b { font-size: 1.5rem; }
   .app-row:hover { padding-inline: 1.5rem; }

@@ -67,27 +67,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <a href="https://quackbyte.dev/punchboard/app/" target="_blank" rel="noreferrer">Open the app <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div class="punchboard-ui" aria-label="Punchboard product preview">
-        <div class="punch-topbar">
-          <div class="punch-brand"><span>PB</span> Punchboard</div>
-          <div class="month">August 2026</div>
-          <div class="avatar-dot">JS</div>
-        </div>
-        <div class="punch-body">
-          <div class="punch-stats">
-            <div><b>148h</b><span>Worked</span></div>
-            <div><b>2</b><span>Vacation</span></div>
-            <div><b>£2,760</b><span>Net pay</span></div>
-          </div>
-          <div class="calendar" aria-hidden="true">
-            {Array.from({ length: 35 }).map((_, index) => (
-              <span class:list={{ active: [8, 9, 15, 16, 22, 23, 29].includes(index), holiday: [12, 26].includes(index) }}>
-                <i>{index < 4 ? 29 + index : index - 3}</i>
-                {index > 3 && index < 31 && <small>{index % 6 === 0 ? "8:30" : "8:00"}</small>}
-              </span>
-            ))}
-          </div>
-        </div>
+      <div class="project-visual punch-visual">
+        <div class="window-bar punch-window"><span></span><span></span><span></span><b>quackbyte.dev/punchboard/app</b></div>
+        <img src="/assets/apps/punchboard.png" alt="Punchboard showing work hours, pay estimates, and a monthly calendar" width="1280" height="800" loading="lazy" />
       </div>
     </section>
 
@@ -149,35 +131,22 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   .project-clink { background: #bfe5ff; }
   .project-punch { background: #101827; color: #e7edf5; }
   .project-punch h3, .project-punch .project-copy { color: #e7edf5; }
-  .project-copy { align-self: center; }
-  .project-copy h3 { margin-top: 1.6rem; font-size: clamp(3rem, 7vw, 6rem); }
+  .project-copy { min-width: 0; align-self: center; }
+  .project-copy h3 { margin-top: 1.6rem; font-size: clamp(2.5rem, 5.3vw, 5rem); letter-spacing: -0.055em; line-height: 0.95; white-space: nowrap; }
   .project-copy > p:not(.eyebrow) { max-width: 31rem; margin-top: 1.25rem; color: #3e3214; font-size: var(--text-md); }
   .project-clink .project-copy > p:not(.eyebrow) { color: #173c56; }
   .project-punch .project-copy > p:not(.eyebrow) { color: #93a3ba; }
   .project-copy a { display: inline-block; margin-top: 2rem; padding-bottom: 0.25rem; border-bottom: 1px solid currentColor; font-family: var(--font-mono); font-size: 0.78rem; }
   .project-visual { min-width: 0; overflow: hidden; border: 1px solid var(--ink); border-radius: 0.8rem; background: #282725; box-shadow: 12px 14px 0 rgba(21, 23, 20, 0.18); transform: rotate(1.5deg); }
-  .project-visual img { width: 100%; }
+  .project-visual img { display: block; width: 100%; }
   .window-bar { display: flex; align-items: center; gap: 0.35rem; height: 2rem; padding-inline: 0.65rem; background: var(--white); font-family: var(--font-mono); font-size: 0.62rem; }
   .window-bar span { width: 0.55rem; aspect-ratio: 1; border: 1px solid var(--ink); border-radius: 50%; }
   .window-bar b { margin-left: auto; font-weight: 400; }
   .clink-visual { transform: rotate(-1.25deg); }
+  .punch-visual { border-color: #31405a; background: #020817; box-shadow: 12px 14px 0 rgba(0, 0, 0, 0.24); transform: rotate(1deg); }
+  .punch-window { border-bottom: 1px solid #28364d; background: #0d1420; color: #93a3ba; }
+  .punch-window span { border-color: #52627b; }
   .project-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-  .punchboard-ui { align-self: center; min-width: 0; overflow: hidden; border: 1px solid #31405a; border-radius: 0.8rem; background: #0d1420; box-shadow: 12px 14px 0 rgba(0, 0, 0, 0.24); transform: rotate(1deg); }
-  .punch-topbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-width: 36rem; height: 3.8rem; padding-inline: 1rem; border-bottom: 1px solid #28364d; color: #e7edf5; font-family: var(--font-mono); font-size: 0.68rem; }
-  .punch-brand { display: flex; align-items: center; gap: 0.55rem; font-weight: 500; }
-  .punch-brand span, .avatar-dot { display: grid; width: 1.8rem; aspect-ratio: 1; place-items: center; border-radius: 0.4rem; background: #22d3ee; color: #071018; font-size: 0.58rem; }
-  .avatar-dot { justify-self: end; border-radius: 50%; background: #f59e0b; }
-  .punch-body { min-width: 36rem; padding: 1.4rem; }
-  .punch-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
-  .punch-stats div { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.9rem; border: 1px solid #28364d; border-radius: 0.45rem; background: #121b2c; }
-  .punch-stats b { color: #e7edf5; font-family: var(--font-brand); font-size: 1.3rem; }
-  .punch-stats span { color: #93a3ba; font-size: 0.62rem; }
-  .calendar { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 0.8rem; overflow: hidden; border: 1px solid #28364d; border-radius: 0.45rem; }
-  .calendar > span { position: relative; display: flex; min-height: 4rem; flex-direction: column; padding: 0.45rem; border-right: 1px solid #28364d; border-bottom: 1px solid #28364d; color: #93a3ba; }
-  .calendar > span.active::after { position: absolute; right: 0.4rem; bottom: 0.4rem; width: 0.35rem; aspect-ratio: 1; content: ""; border-radius: 50%; background: #22d3ee; }
-  .calendar > span.holiday { background: rgba(245, 158, 11, 0.13); }
-  .calendar i { font-family: var(--font-mono); font-size: 0.58rem; font-style: normal; }
-  .calendar small { margin-top: auto; color: #e7edf5; font-family: var(--font-mono); font-size: 0.55rem; }
   .principles { display: grid; gap: 3rem; padding-block: 6rem 9rem; }
   .principles-heading h2 { max-width: 8ch; margin-top: 1.2rem; font-size: var(--text-4xl); }
   .principles ol { list-style: none; padding: 0; border-top: 1px solid var(--ink); }
@@ -199,9 +168,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     .hero { grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr); padding-block: 3rem 6rem; }
     .portrait-wrap { width: min(29vw, 27rem); }
     .work-intro { grid-template-columns: 0.55fr 1.45fr; padding-block: 8rem 4rem; }
-    .project { grid-template-columns: minmax(16rem, 0.72fr) minmax(0, 1.28fr); min-height: 38rem; padding-left: clamp(2rem, 5vw, 5rem); }
+    .project { grid-template-columns: minmax(18rem, 0.78fr) minmax(0, 1.22fr); min-height: 38rem; padding-left: clamp(2rem, 5vw, 5rem); }
     .project-visual { align-self: center; margin-right: -14%; }
-    .punchboard-ui { margin-right: -14%; }
     .principles { grid-template-columns: 0.8fr 1.2fr; padding-block: 9rem 12rem; }
     .about-grid { grid-template-columns: 0.55fr 1.45fr; }
   }
