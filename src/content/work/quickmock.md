@@ -1,7 +1,7 @@
 ---
 title: QuickMock
 publishDate: 2025-02-05 17:00:00
-img: /assets/quickmock.png
+img: /assets/quickmock.webp
 img_alt: A screenshot of the home page for quickmock application.
 description: |
   I contributed on developing an open source tool to do mockups called Quick Mock.

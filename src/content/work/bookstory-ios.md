@@ -1,7 +1,7 @@
 ---
 title: BookStory Application
 publishDate: 2023-03-04 00:00:00
-img: /assets/bookstory.png
+img: /assets/bookstory.webp
 img_alt: A screenshot of a mockup of a Book Store.
 description: |
   I developed an application that mocks a book store.

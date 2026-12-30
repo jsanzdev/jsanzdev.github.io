@@ -17,8 +17,8 @@ const { Content } = await render(entry);
 ---
 
 <BaseLayout title={`${entry.data.title} — Jesus Sanz`} description={entry.data.description}>
-  <main class="wrapper case-study">
-    <a class="back eyebrow" href="/work/">← Work archive</a>
+  <main class="wrapper case-study" id="main-content" tabindex="-1">
+    <a class="back eyebrow" href="/work/"><span aria-hidden="true">←</span> Work archive</a>
     <header>
       <p class="eyebrow">Project archive</p>
       <h1>{entry.data.title}</h1>
@@ -31,19 +31,151 @@ const { Content } = await render(entry);
 </BaseLayout>
 
 <style>
-  .case-study { padding-block: 5rem 10rem; }
-  .back { display: inline-block; margin-bottom: 6rem; text-decoration: none; }
-  header { max-width: 64rem; }
-  h1 { margin-top: 1.3rem; font-size: var(--text-5xl); }
-  header > p:not(.eyebrow) { max-width: 42rem; margin-top: 1.5rem; color: var(--muted); font-size: var(--text-lg); }
-  ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; padding: 0; list-style: none; }
-  li { padding: 0.45rem 0.7rem; border: 1px solid var(--ink); border-radius: 999px; font-family: var(--font-mono); font-size: 0.66rem; }
-  .cover { width: 100%; max-height: 44rem; margin-top: 5rem; border: 1px solid var(--ink); border-radius: 1rem; object-fit: cover; }
-  article { max-width: 45rem; margin: 6rem auto 0; color: var(--muted); font-size: var(--text-md); }
-  article :global(* + *) { margin-top: 1.3rem; }
-  article :global(h2), article :global(h3) { margin-top: 2.6rem; color: var(--ink); font-size: var(--text-2xl); }
-  article :global(a) { color: var(--ink); text-underline-offset: 0.25em; }
-  article :global(ul), article :global(ol) { display: block; margin-top: 1.3rem; padding-left: 1.4rem; list-style: initial; }
-  article :global(li) { padding: 0; border: 0; border-radius: 0; font-family: inherit; font-size: inherit; }
-  article :global(blockquote) { padding-left: 1.5rem; border-left: 3px solid var(--acid); color: var(--ink); font-family: var(--font-brand); font-size: var(--text-xl); }
+  .case-study {
+    padding-block: 4rem 9rem;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 5rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 254, 249, 0.5);
+    text-decoration: none;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .back span {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  header {
+    max-width: 66rem;
+  }
+
+  h1 {
+    margin-top: 1.4rem;
+    font-size: var(--text-5xl);
+    letter-spacing: -0.06em;
+  }
+
+  header > p:not(.eyebrow) {
+    max-width: 42rem;
+    margin-top: 1.75rem;
+    color: var(--muted);
+    font-size: var(--text-lg);
+  }
+
+  header ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  header li {
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+  }
+
+  .cover {
+    width: 100%;
+    max-height: 44rem;
+    margin-top: 4.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--paper-deep);
+    box-shadow: var(--shadow-md);
+    object-fit: cover;
+  }
+
+  article {
+    max-width: 45rem;
+    margin: 5.5rem auto 0;
+    color: var(--muted);
+    font-size: var(--text-md);
+    line-height: 1.75;
+    overflow-wrap: break-word;
+  }
+
+  article :global(* + *) {
+    margin-top: 1.3rem;
+  }
+
+  article :global(h2),
+  article :global(h3) {
+    margin-top: 3rem;
+    color: var(--ink);
+    font-size: var(--text-2xl);
+    line-height: 1.15;
+  }
+
+  article :global(strong) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  article :global(a) {
+    color: var(--ink);
+    text-decoration-color: rgba(23, 24, 20, 0.4);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 160ms ease;
+  }
+
+  article :global(ul),
+  article :global(ol) {
+    display: block;
+    margin-top: 1.3rem;
+    padding-left: 1.4rem;
+    list-style: initial;
+  }
+
+  article :global(li) {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  article :global(li + li) {
+    margin-top: 0.65rem;
+  }
+
+  article :global(li::marker) {
+    color: var(--ink);
+  }
+
+  article :global(blockquote) {
+    padding-left: 1.5rem;
+    border-left: 3px solid var(--acid);
+    color: var(--ink);
+    font-family: var(--font-brand);
+    font-size: var(--text-xl);
+    line-height: 1.35;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .back:hover {
+      border-color: var(--ink);
+      background: var(--white);
+    }
+
+    .back:hover span {
+      transform: translateX(-3px);
+    }
+
+    article :global(a:hover) {
+      text-decoration-color: var(--ink);
+    }
+  }
 </style>

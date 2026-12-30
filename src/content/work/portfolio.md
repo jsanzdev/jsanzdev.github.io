@@ -1,11 +1,11 @@
 ---
 title: Portfolio
 publishDate: 2024-05-04
-img: /assets/portfolio.png
-img_alt: A bright pink sheet of paper used to wrap flowers curves in front of rich blue background
+img: /assets/portfolio.webp
+img_alt: The earlier Jesus Sanz portfolio homepage, with a dark purple theme and a black-and-white portrait
 description: |
-  We paired with a cutting-edge music API and a team of horticulturalists
-  to build AI-generated playlists that maximize houseplant health.
+  The previous version of this site: a fast, content-driven portfolio
+  built with Astro and TypeScript.
 tags:
   - Dev
   - Branding

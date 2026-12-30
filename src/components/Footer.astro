@@ -9,23 +9,100 @@ const currentYear = new Date().getFullYear();
       <p>Building software that earns its place.</p>
     </div>
     <nav aria-label="Social links">
-      <a href="https://github.com/jsanzdev" target="_blank" rel="noreferrer">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/jesussanzperez/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-      <a href="https://bsky.app/profile/jsanz.dev" target="_blank" rel="noreferrer">Bluesky ↗</a>
+      <a href="https://github.com/jsanzdev" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/jesussanzperez/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href="https://bsky.app/profile/jsanz.dev" target="_blank" rel="noreferrer">Bluesky <span aria-hidden="true">↗</span></a>
     </nav>
     <p class="copyright">© {currentYear} · Built with Astro in Spain</p>
   </div>
 </footer>
 
 <style>
-  footer { margin-top: auto; padding-block: 3rem; border-top: 1px solid var(--line); }
-  .footer-inner { display: grid; gap: 2.5rem; }
-  .footer-brand { font-family: var(--font-brand); font-size: 1.15rem; font-weight: 600; text-decoration: none; }
-  footer p, footer nav { color: var(--muted); font-family: var(--font-mono); font-size: 0.68rem; }
-  footer div > p { margin-top: 0.4rem; }
-  nav { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 1.2rem; }
-  nav a { text-underline-offset: 0.25em; }
-  .copyright { align-self: end; }
-  @media (min-width: 48rem) { .footer-inner { grid-template-columns: 1fr auto; } .copyright { grid-column: 1 / -1; } }
-  @media (min-width: 68rem) { .footer-inner { grid-template-columns: 1fr auto auto; align-items: start; } .copyright { grid-column: auto; } }
+  footer {
+    margin-top: auto;
+    padding-block: 3.5rem 3rem;
+    border-top: 1px solid var(--line);
+    background: rgba(255, 254, 249, 0.34);
+  }
+
+  .footer-inner {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .footer-brand {
+    font-family: var(--font-brand);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-decoration: none;
+  }
+
+  footer p,
+  footer nav {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+  }
+
+  footer div > p {
+    margin-top: 0.45rem;
+  }
+
+  nav {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: border-color 160ms ease, color 160ms ease;
+  }
+
+  nav a span {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .copyright {
+    align-self: end;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    nav a:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    nav a:hover span {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .footer-inner {
+      grid-template-columns: 1fr auto;
+    }
+
+    .copyright {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .footer-inner {
+      grid-template-columns: 1fr auto auto;
+      align-items: start;
+    }
+
+    .copyright {
+      grid-column: auto;
+    }
+  }
 </style>
