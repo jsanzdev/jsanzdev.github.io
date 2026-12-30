@@ -1,5 +1,6 @@
 ---
 const work = Astro.url.pathname.startsWith("/work");
+const about = Astro.url.pathname.startsWith("/about");
 ---
 
 <header class="nav-wrap">
@@ -11,22 +12,146 @@ const work = Astro.url.pathname.startsWith("/work");
 
     <div class="nav-links">
       <a href="/work/" aria-current={work ? "page" : undefined}>Work</a>
-      <a class="about-link" href="/about/">About</a>
+      <a class="about-link" href="/about/" aria-current={about ? "page" : undefined}>About</a>
       <a class="contact" href="mailto:jesus@jsanz.dev">Let’s talk <span aria-hidden="true">↗</span></a>
     </div>
   </nav>
 </header>
 
 <style>
-  .nav-wrap { position: relative; z-index: 10; padding-block: 1.1rem; }
-  nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
-  .brand { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--ink); font-family: var(--font-brand); font-weight: 600; text-decoration: none; }
-  .brand-mark { display: grid; width: 2.25rem; aspect-ratio: 1; place-items: center; border: 1px solid var(--ink); border-radius: 50%; background: var(--acid); font-family: var(--font-mono); font-size: 0.72rem; }
-  .nav-links { display: flex; align-items: center; gap: 1.1rem; font-family: var(--font-mono); font-size: 0.74rem; }
-  .nav-links a { text-decoration: none; }
-  .about-link { display: none; }
-  .nav-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.35em; }
-  .contact { padding: 0.65rem 0.9rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--white); transition: transform var(--theme-transition), background var(--theme-transition), color var(--theme-transition); }
-  .contact:hover { transform: translateY(-2px); background: var(--acid); color: var(--ink); }
-  @media (min-width: 40rem) { .nav-links { gap: 1.7rem; } .about-link { display: inline; } }
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--line);
+    background: rgba(245, 244, 238, 0.82);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--ink);
+    font-family: var(--font-brand);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    display: grid;
+    width: 2.35rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: var(--acid);
+    box-shadow: 0 0 0 3px rgba(200, 255, 61, 0.14);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .nav-links a {
+    position: relative;
+    padding-block: 0.4rem;
+    text-decoration: none;
+  }
+
+  .nav-links > a:not(.contact)::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    content: "";
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .nav-links a[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .about-link {
+    display: none;
+  }
+
+  .nav-links .contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 0.95rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--white);
+    transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease;
+  }
+
+  .contact span {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .contact:active,
+  .brand:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .brand:hover .brand-mark {
+      transform: rotate(-8deg);
+    }
+
+    .nav-links > a:not(.contact):hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .contact:hover {
+      background: var(--acid);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .contact:hover span {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .nav-wrap {
+      padding-block: 1rem;
+    }
+
+    .nav-links {
+      gap: 1.8rem;
+    }
+
+    .about-link {
+      display: inline;
+    }
+  }
 </style>

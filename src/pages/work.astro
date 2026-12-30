@@ -1,62 +1,16 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { apps } from "../data/apps";
 
 const archive = (await getCollection("work")).sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
-const apps = [
-  {
-    number: "01",
-    name: "QuackNotes",
-    type: "Notes · Apple platforms",
-    description: "A fast, file-based notes app for people who want to own their writing. Work in plain text, Markdown, and code without accounts, proprietary formats, or lock-in.",
-    features: ["Plain-text files", "Markdown & code", "No account"],
-    image: "/assets/apps/quacknotes.webp",
-    imageAlt: "QuackNotes running on macOS with a note and source code open",
-    imageWidth: 1011,
-    imageHeight: 632,
-    siteLabel: "quacknotes.app",
-    url: "https://quacknotes.app",
-    appUrl: undefined,
-    color: "yellow",
-  },
-  {
-    number: "02",
-    name: "Clink Clink",
-    type: "Finance · Desktop & web",
-    description: "A privacy-first expense planner that projects your balance before life happens. Test financial scenarios, understand loans, and keep every number on your device.",
-    features: ["Local data", "Scenario planning", "Desktop & web"],
-    image: "/assets/apps/clinkclink.png",
-    imageAlt: "Clink Clink showing a financial planning dashboard",
-    imageWidth: 1280,
-    imageHeight: 713,
-    siteLabel: "clinkclink.app",
-    url: "https://clinkclink.app",
-    appUrl: undefined,
-    color: "blue",
-  },
-  {
-    number: "03",
-    name: "Punchboard",
-    type: "Time & pay · Open source",
-    description: "A calm, local-first calendar for tracking work hours, vacation, and sick days while estimating gross and net pay—all without sending your data to a server.",
-    features: ["Local-first", "Open source", "Web & desktop"],
-    image: "/assets/apps/punchboard.png",
-    imageAlt: "Punchboard showing work hours, pay estimates, and a monthly calendar",
-    imageWidth: 1280,
-    imageHeight: 800,
-    siteLabel: "quackbyte.dev/punchboard",
-    url: "https://quackbyte.dev/punchboard/",
-    appUrl: "https://quackbyte.dev/punchboard/app/",
-    color: "dark",
-  },
-];
 ---
 
 <BaseLayout title="Work by Jesus Sanz" description="Independent apps and selected software projects by Jesus Sanz.">
-  <main class="wrapper work-page">
+  <main class="wrapper work-page" id="main-content" tabindex="-1">
     <header>
       <p class="eyebrow">Work · Product archive</p>
-      <h1>Things I’ve made<br />and <em>shipped.</em></h1>
+      <h1>Things I’ve made and <em>shipped.</em></h1>
       <p>Independent products, open-source work, and experiments across web, desktop, and native Apple platforms.</p>
     </header>
 
@@ -67,7 +21,7 @@ const apps = [
       </div>
       <div class="app-list">
         {apps.map((app) => (
-          <article class:list={["app-card", app.color]}>
+          <article class:list={["app-card", app.theme]}>
             <div class="app-content">
               <p class="eyebrow">{app.number} · Current product</p>
               <h3>{app.name}</h3>
@@ -82,7 +36,7 @@ const apps = [
               </div>
             </div>
             <a class="app-media" href={app.url} target="_blank" rel="noreferrer" aria-label={`Visit ${app.name}`}>
-              <div class:list={["window-bar", { dark: app.color === "dark" }]} aria-hidden="true"><span></span><span></span><span></span><b>{app.siteLabel}</b></div>
+              <div class:list={["window-bar", { dark: app.theme === "punch" }]} aria-hidden="true"><b>{app.siteLabel}</b></div>
               <img src={app.image} alt={app.imageAlt} width={app.imageWidth} height={app.imageHeight} loading="lazy" />
             </a>
           </article>
@@ -108,50 +62,373 @@ const apps = [
 </BaseLayout>
 
 <style>
-  .work-page { padding-block: 6rem 10rem; }
-  header { max-width: 70rem; padding-bottom: 8rem; }
-  h1 { margin-top: 1.5rem; font-size: var(--text-5xl); }
-  h1 em { font-family: Georgia, serif; font-weight: 400; }
-  header > p:last-child { max-width: 40rem; margin-top: 2rem; color: var(--muted); font-size: var(--text-lg); }
-  section + section { margin-top: 10rem; }
-  .section-heading { display: grid; gap: 1rem; margin-bottom: 3rem; }
-  .section-heading h2 { font-size: var(--text-4xl); }
-  .app-list { display: grid; gap: clamp(3rem, 7vw, 6rem); }
-  .app-card { display: grid; gap: 2.5rem; overflow: hidden; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--ink); border-radius: 1.5rem; }
-  .app-card.yellow { background: #ffcf3f; }
-  .app-card.blue { background: #bfe5ff; }
-  .app-card.dark { border-color: #26344b; background: #101827; color: #e7edf5; }
-  .app-content { min-width: 0; align-self: center; }
-  .app-content h3 { margin-top: 1.2rem; font-size: clamp(2.6rem, 6vw, 5rem); letter-spacing: -0.055em; line-height: 0.95; white-space: nowrap; }
-  .app-type { margin-top: 1rem; color: #4b473d; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; }
-  .app-description { max-width: 37rem; margin-top: 1.4rem; color: #3e3b32; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.55; }
-  .dark .app-type, .dark .app-description { color: #a6b3c7; }
-  .app-features { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.4rem; padding: 0; list-style: none; }
-  .app-features li { padding: 0.45rem 0.65rem; border: 1px solid currentColor; border-radius: 999px; font-family: var(--font-mono); font-size: 0.62rem; }
-  .app-links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.8rem; }
-  .app-links a { padding-bottom: 0.25rem; border-bottom: 1px solid currentColor; font-family: var(--font-mono); font-size: 0.74rem; text-decoration: none; }
-  .app-media { min-width: 0; align-self: center; overflow: hidden; border: 1px solid var(--ink); border-radius: 0.85rem; background: #222; box-shadow: 12px 14px 0 rgba(21, 23, 20, 0.18); text-decoration: none; transform: rotate(1.2deg); }
-  .app-card:nth-child(even) .app-media { transform: rotate(-1.2deg); }
-  .dark .app-media { border-color: #31405a; box-shadow: 12px 14px 0 rgba(0, 0, 0, 0.24); }
-  .window-bar { display: flex; align-items: center; gap: 0.35rem; height: 2rem; padding-inline: 0.65rem; background: var(--white); color: var(--ink); font-family: var(--font-mono); font-size: 0.62rem; }
-  .window-bar.dark { border-bottom: 1px solid #28364d; background: #0d1420; color: #93a3ba; }
-  .window-bar span { width: 0.55rem; aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; }
-  .window-bar b { margin-left: auto; overflow: hidden; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
-  .app-media img { display: block; width: 100%; height: auto; }
-  .archive-grid { display: grid; gap: 1.5rem; }
-  .archive-card { display: grid; grid-template-rows: 15rem auto; overflow: hidden; border: 1px solid var(--ink); border-radius: 1rem; background: var(--white); text-decoration: none; transition: transform var(--theme-transition), box-shadow var(--theme-transition); }
-  .archive-card:hover { transform: translateY(-4px); box-shadow: 7px 7px 0 var(--ink); }
-  .archive-card img { width: 100%; height: 100%; object-fit: cover; border-bottom: 1px solid var(--ink); filter: saturate(0.75); }
-  .archive-card div { padding: 1.3rem; }
-  .archive-card h3 { margin-top: 1rem; font-size: var(--text-xl); letter-spacing: -0.03em; }
-  .archive-card p { margin-top: 0.7rem; color: var(--muted); }
+  .work-page {
+    padding-block: 5rem 9rem;
+  }
+
+  header {
+    max-width: 70rem;
+    padding-bottom: 7rem;
+  }
+
+  h1 {
+    margin-top: 1.5rem;
+    font-size: var(--text-5xl);
+    letter-spacing: -0.06em;
+  }
+
+  h1 em {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.045em;
+  }
+
+  header > p:last-child {
+    max-width: 40rem;
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: var(--text-lg);
+  }
+
+  section + section {
+    margin-top: 9rem;
+  }
+
+  .section-heading {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-heading h2 {
+    font-size: var(--text-4xl);
+  }
+
+  .app-list {
+    display: grid;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+
+  .app-card {
+    --app-muted: #45483f;
+    --action-bg: var(--ink);
+    --action-fg: var(--white);
+    display: grid;
+    gap: 2.75rem;
+    overflow: hidden;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid rgba(23, 24, 20, 0.28);
+    border-radius: clamp(1.25rem, 3vw, 2rem);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 20px 50px rgba(23, 24, 20, 0.06);
+  }
+
+  .app-card.quack {
+    --app-muted: #51430f;
+    background: radial-gradient(circle at 95% 0%, rgba(255, 254, 249, 0.4), transparent 40%), linear-gradient(135deg, #ffda64, #ffca2e);
+  }
+
+  .app-card.clink {
+    --app-muted: #27485c;
+    background: radial-gradient(circle at 95% 0%, rgba(255, 255, 255, 0.55), transparent 42%), linear-gradient(135deg, #d7efff, #b4def8);
+  }
+
+  .app-card.punch {
+    --app-muted: #aab8cb;
+    --action-bg: var(--acid);
+    --action-fg: var(--ink);
+    --focus-ring: var(--acid);
+    border-color: #2c3a50;
+    background: radial-gradient(circle at 95% 0%, rgba(75, 108, 154, 0.24), transparent 45%), #101827;
+    color: #e7edf5;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 55px rgba(6, 12, 24, 0.15);
+  }
+
+  .app-card.glide {
+    --app-muted: #5e4019;
+    background: radial-gradient(circle at 95% 0%, rgba(255, 255, 255, 0.6), transparent 42%), linear-gradient(135deg, #ffedcf, #ffd29a);
+  }
+
+  .app-card.quacky {
+    --app-muted: #1f4f42;
+    background: radial-gradient(circle at 95% 0%, rgba(255, 255, 255, 0.55), transparent 42%), linear-gradient(135deg, #d9f5ea, #a8dfcc);
+  }
+
+  .app-content {
+    min-width: 0;
+    align-self: center;
+  }
+
+  .app-content > .eyebrow {
+    opacity: 0.78;
+  }
+
+  .app-content h3 {
+    margin-top: 1.35rem;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    letter-spacing: -0.06em;
+    line-height: 0.95;
+  }
+
+  .punch .app-content h3 {
+    color: #e7edf5;
+  }
+
+  .app-type {
+    margin-top: 1rem;
+    color: var(--app-muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .app-description {
+    max-width: 37rem;
+    margin-top: 1.35rem;
+    color: var(--app-muted);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    line-height: 1.65;
+  }
+
+  .app-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .app-features li {
+    padding: 0.42rem 0.65rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: rgba(255, 254, 249, 0.12);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    line-height: 1.2;
+  }
+
+  .punch .app-features li {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .app-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.8rem;
+  }
+
+  .app-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.95rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: rgba(255, 254, 249, 0.14);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease;
+  }
+
+  .punch .app-links a {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .app-links a span {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .app-links a:active {
+    transform: scale(0.97);
+  }
+
+  .app-media {
+    min-width: 0;
+    align-self: center;
+    overflow: hidden;
+    border: 1px solid rgba(23, 24, 20, 0.75);
+    border-radius: 0.9rem;
+    background: #222;
+    box-shadow: 10px 16px 0 rgba(23, 24, 20, 0.13), 0 24px 50px rgba(23, 24, 20, 0.12);
+    text-decoration: none;
+    transform: rotate(1deg);
+    transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+  }
+
+  .app-card:nth-child(even) .app-media {
+    transform: rotate(-1deg);
+  }
+
+  .clink .app-media {
+    background: var(--white);
+  }
+
+  .punch .app-media {
+    border-color: #31405a;
+    box-shadow: 10px 16px 0 rgba(0, 0, 0, 0.2), 0 24px 50px rgba(0, 0, 0, 0.18);
+  }
+
+  .window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.15rem;
+    padding-inline: 0.75rem;
+    border-bottom: 1px solid rgba(23, 24, 20, 0.08);
+    background: var(--white);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+  }
+
+  .window-bar.dark {
+    border-bottom-color: #28364d;
+    background: #0d1420;
+    color: #a9b7ca;
+  }
+
+  .window-bar b {
+    overflow: hidden;
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .app-card.punch .app-media img {
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .archive-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .archive-card {
+    display: grid;
+    grid-template-rows: 15rem auto;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms ease;
+  }
+
+  .archive-card:active {
+    transform: scale(0.99);
+  }
+
+  .archive-card img {
+    width: 100%;
+    height: 100%;
+    border-bottom: 1px solid var(--line);
+    object-fit: cover;
+    filter: saturate(0.8);
+    transition: filter 200ms ease;
+  }
+
+  .archive-card div {
+    padding: 1.5rem;
+  }
+
+  .archive-card div > .eyebrow {
+    color: var(--muted);
+    font-size: 0.65rem;
+  }
+
+  .archive-card h3 {
+    margin-top: 0.9rem;
+    font-size: var(--text-xl);
+    letter-spacing: -0.035em;
+  }
+
+  .archive-card p {
+    margin-top: 0.75rem;
+    color: var(--muted);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .app-links a:hover {
+      background: var(--action-bg);
+      color: var(--action-fg);
+      transform: translateY(-2px);
+    }
+
+    .app-links a:hover span {
+      transform: translate(2px, -2px);
+    }
+
+    .app-media:hover {
+      box-shadow: 6px 10px 0 rgba(23, 24, 20, 0.12), 0 28px 60px rgba(23, 24, 20, 0.15);
+      transform: translateY(-4px) rotate(0deg);
+    }
+
+    .archive-card:hover {
+      border-color: rgba(23, 24, 20, 0.5);
+      box-shadow: 0 18px 40px rgba(23, 24, 20, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .archive-card:hover img {
+      filter: saturate(1);
+    }
+  }
+
   @media (min-width: 52rem) {
-    .section-heading { grid-template-columns: 0.55fr 1.45fr; }
-    .app-card { grid-template-columns: minmax(18rem, 0.78fr) minmax(0, 1.22fr); min-height: 35rem; gap: 3rem; padding-left: clamp(2.5rem, 5vw, 5rem); }
-    .app-card .app-media { margin-right: -12%; }
-    .app-card:nth-child(even) { grid-template-columns: minmax(0, 1.22fr) minmax(18rem, 0.78fr); padding-right: clamp(2.5rem, 5vw, 5rem); padding-left: clamp(1.5rem, 4vw, 3rem); }
-    .app-card:nth-child(even) .app-content { order: 2; }
-    .app-card:nth-child(even) .app-media { order: 1; margin-right: 0; margin-left: -12%; }
-    .archive-grid { grid-template-columns: repeat(2, 1fr); }
+    .section-heading {
+      grid-template-columns: 0.55fr 1.45fr;
+    }
+
+    .app-card {
+      grid-template-columns: minmax(18rem, 0.78fr) minmax(0, 1.22fr);
+      min-height: 36rem;
+      gap: 3rem;
+      padding-left: clamp(2.5rem, 5vw, 5rem);
+    }
+
+    .app-content h3 {
+      white-space: nowrap;
+    }
+
+    .app-card .app-media {
+      margin-right: -4%;
+    }
+
+    .app-card:nth-child(even) {
+      grid-template-columns: minmax(0, 1.22fr) minmax(18rem, 0.78fr);
+      padding-right: clamp(2.5rem, 5vw, 5rem);
+      padding-left: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .app-card:nth-child(even) .app-content {
+      order: 2;
+    }
+
+    .app-card:nth-child(even) .app-media {
+      order: 1;
+      margin-right: 0;
+      margin-left: -4%;
+    }
+
+    .archive-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 </style>

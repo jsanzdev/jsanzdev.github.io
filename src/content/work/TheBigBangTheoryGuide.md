@@ -1,7 +1,7 @@
 ---
 title: TBBT Guide
 publishDate: 2023-03-02 00:00:00
-img: /assets/TBBT.png
+img: /assets/TBBT.webp
 img_alt: A screenshot of The Big Bang Theory Guide APP
 description: |
   I developed an application that helps you track the Big Bang Theory Episodes.
